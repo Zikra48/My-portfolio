@@ -1,405 +1,71 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Zikra's Portfolio</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
-  <style>
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zikra Haroon — Mathematics Student &amp; AI Application Developer</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Zikra Haroon, Mathematics student and AI Application Developer exploring Data Analytics, Machine Learning, Generative AI, and practical software development."
+    />
+    <link rel="canonical" href="https://zikra48.github.io/My-portfolio/" />
+    <meta name="theme-color" content="#C7CDE0" />
 
-/* PROJECT SECTION LAYOUT */
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zikra Haroon" />
+    <meta property="og:title" content="Zikra Haroon — Mathematics Student &amp; AI Application Developer" />
+    <meta
+      property="og:description"
+      content="Turning Ideas into Intelligent Solutions. Explore Zikra Haroon's projects, technical skills, and learning journey across Data Analytics, Machine Learning, and Software Development."
+    />
+    <meta property="og:url" content="https://zikra48.github.io/My-portfolio/" />
 
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Zikra Haroon — Mathematics Student &amp; AI Application Developer" />
+    <meta
+      name="twitter:description"
+      content="Turning Ideas into Intelligent Solutions. Personal portfolio of Zikra Haroon."
+    />
 
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
 
-.project-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
-  align-items: stretch;
-}
+    <!-- Prevent flash of incorrect theme on initial load -->
+    <script>
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('zikra-portfolio-theme');
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          if (
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+          ) {
+            document.documentElement.classList.add('dark');
+          }
+        }
+      })();
+    </script>
 
-.project-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: var(--light);
-  color: var(--text);
-  padding: 1.2rem;
-  border-radius: 1rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-  transition: transform 0.3s ease;
-  height: 100%;
-}
-
-.project-card:hover {
-  transform: translateY(-5px);
-}
-
-.project-card img,
-.project-card lottie-player {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-}
-
-.project-card h3 {
-  margin: 0.5rem 0;
-  font-size: 1.25rem;
-}
-
-.project-card p {
-  flex-grow: 1;
-  margin-bottom: 1rem;
-}
-
-.project-card a {
-  display: inline-block;
-  margin-top: 0.5rem;
-  margin-right: 1rem;
-  text-decoration: none;
-  color: var(--primary);
-  font-weight: 500;
-}
-
-.project-media {
-  display: block;
-  height: 200px;
-  width: 100%;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-}
-
-
-
-
-
-  .container {
-    width: 90%;
-    max-width: 1200px;
-    margin: auto;
-  }
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    margin: -1rem;
-  }
-  .col-md-6 {
-    width: 100%;
-    padding: 1rem;
-  }
-  @media(min-width: 768px) {
-    .col-md-6 {
-      width: 50%;
-    }
-  }
-
-
-    :root {
-      --bg: #ffffff;
-      --text: #111111;
-      --primary: #6C63FF;
-      --accent: #FF6584;
-      --light: #f5f5f5;
-      --dark: #222;
-    }
-
-    body.dark {
-      --bg: #111111;
-      --text: #ffffff;
-    }
-
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      transition: background 0.4s, color 0.4s;
-    }
-
-    header {
-      padding: 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    nav a {
-      margin: 0 1rem;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    button.toggle {
-      background: none;
-      border: 2px solid var(--text);
-      border-radius: 8px;
-      padding: 0.5rem 1rem;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 3rem 1rem;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 5vw, 4rem);
-    }
-
-    .typewriter {
-      color: var(--primary);
-      font-weight: 600;
-    }
-
-    section {
-  padding: 2rem 1rem;
-  max-width: 900px;
-  margin: 0 auto 4rem auto; /* Adds bottom margin for separation */
-}
-
-
-    .skills i {
-      font-size: 2rem;
-      margin: 0.5rem;
-      color: var(--primary);
-    }
-
-    .skill-bar {
-      margin-top: 1rem;
-    }
-
-    .skill-bar span {
-      display: block;
-      margin-bottom: 5px;
-      font-weight: 500;
-    }
-
-    .bar {
-      background: #ddd;
-      height: 10px;
-      border-radius: 5px;
-    }
-
-    .bar .fill {
-      height: 10px;
-      background: var(--primary);
-      border-radius: 5px;
-      animation: fillAnim 2s ease-out;
-    }
-
-    @keyframes fillAnim {
-      from { width: 0%; }
-    }
-
-   
-
-
-   
-
-
-
-    
-
-    form {
-      margin-top: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    form input, form textarea {
-      padding: 0.75rem;
-      border-radius: 0.5rem;
-      border: 1px solid #ccc;
-      font-family: inherit;
-      resize: vertical;
-    }
-
-    form button {
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 0.75rem 1rem;
-      border-radius: 0.5rem;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .socials {
-      margin-top: 1rem;
-    }
-
-    .socials a {
-      margin-right: 1rem;
-      font-size: 1.5rem;
-      color: var(--text);
-      transition: color 0.3s;
-    }
-
-    .socials a:hover {
-      color: var(--primary);
-    }
-    html {
-  overflow-y: scroll;
-}
-
-  </style>
-</head>
-<body>
-
-  <header>
-    <h2>Zikra's Portfolio</h2>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="toggle" onclick="toggleTheme()">🌙</button>
-  </header>
-
-  <section class="hero" data-aos="fade-up">
-    <h1>Hi, I'm Zikra</h1>
-    <h2 class="typewriter" id="typewriter"></h2>
-  </section>
-
-  <section id="about" data-aos="fade-up">
-    <h2>About Me</h2>
-    <p>I am a dedicated and passionate individual with an interest in web development, data analysis, and creative design. I enjoy building modern, responsive websites and working on innovative projects.</p>
-    <p>
-      My skill set includes advanced Excel (pivot tables, macros, dashboards), object-oriented Python programming, and responsive front-end development with HTML and CSS. I'm also exploring the power of Large Language Models (LLMs) to automate workflows, enhance research, and drive innovation.
-    </p>
-    <p>
-      From visualizing mathematical concepts to developing full-stack projects and collaborating through GitHub, I thrive at the intersection of logic, creativity, and modern AI. This portfolio is a glimpse into how I combine math, code, and design to solve real-world problems — explore and connect!
-    </p>
-  </section>
-
-  <section id="skills" data-aos="fade-up">
-    <h2>Skills</h2>
-    <div class="skills">
-      <i class="fab fa-html5" title="HTML5"></i>
-      <i class="fab fa-css3-alt" title="CSS3"></i>
-      <i class="fas fa-file-excel" title="Excel"></i>
-
-      <i class="fab fa-python" title="Python"></i>
-    </div>
-
-    <div class="skill-bar"><span>HTML</span><div class="bar"><div class="fill" style="width: 90%;"></div></div></div>
-    <div class="skill-bar"><span>CSS</span><div class="bar"><div class="fill" style="width: 80%;"></div></div></div>
-    
-    <div class="skill-bar"><span>Python</span><div class="bar"><div class="fill" style="width: 75%;"></div></div></div>
-    <div class="skill-bar"><span>Excel</span><div class="bar"><div class="fill" style="width: 85%;"></div></div></div>
-    <div class="skill-bar"><span>Analysis Tools</span><div class="bar"><div class="fill" style="width: 70%;"></div></div></div>
-    <div class="skill-bar"><span>Object-Oriented Programming (OOP)</span><div class="bar"><div class="fill" style="width: 80%;"></div></div></div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects" data-aos="fade-up">
-    <div class="container">
-      <h2 class="mb-4">Projects</h2>
-      <div class="project-list">
-        
-        <div class="project-card p-3">
-          <lottie-player class="project-media" src="https://assets10.lottiefiles.com/packages/lf20_Cc8Bpg.json" background="transparent" speed="1" loop autoplay></lottie-player>
-          <h5 class="card-title">Expense Tracker</h5>
-          <p class="card-text">Track and visualize expenses using a clean UI with filtering features.</p>
-        </div>
-  
-        <div class="project-card p-3">
-          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" 
-               alt="Daily Brew Coffee Shop" class="project-media" />
-          <h5 class="card-title">Daily Brew Website</h5>
-          <p class="card-text">A responsive website for a fictional coffee shop built using HTML &amp; CSS.</p>
-        </div>
-  
-        <div class="project-card p-3">
-          <img src="https://images.pexels.com/photos/256541/pexels-photo-256541.jpeg" 
-               alt="Library Management System" class="project-media" />
-          <h5 class="card-title">Library Management System</h5>
-          <p class="card-text">A software application to manage and automate library operations, including cataloging, circulation, and inventory management.</p>
-        </div>
-  
-        <div class="project-card p-3">
-          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" 
-               alt="Recipe Recommender" class="project-media" />
-          <h5 class="card-title">Recipe Recommender</h5>
-          <p class="card-text">Suggests recipes based on available ingredients using Python logic.</p>
-        </div>
-  
-        <div class="project-card p-3">
-          <img src="https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg" 
-               alt="Student Information System" class="project-media" />
-          <h5 class="card-title">Student Information System</h5>
-          <p class="card-text">A platform to manage student data, including enrollment, grades, attendance, and personal information.</p>
-        </div>
-  
-        <div class="project-card p-3">
-          <lottie-player class="project-media" src="https://assets5.lottiefiles.com/packages/lf20_iwmd6pyr.json" background="transparent" speed="1" loop autoplay></lottie-player>
-          <h5 class="card-title">Math Quiz Game App</h5>
-          <p class="card-text">Interactive quiz game that tests arithmetic skills with timer-based challenges.</p>
-        </div>
-  
-      </div>
-    </div>
-  </section>
-  
-
-
-  <section id="contact" data-aos="fade-up">
-    <h2>Contact</h2>
-    <p>Feel free to reach out to me via email or connect on social media!</p>
-    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-      <input type="text" name="name" placeholder="Your Name" required />
-      <input type="email" name="email" placeholder="Your Email" required />
-      <textarea name="message" placeholder="Your Message" required></textarea>
-      <button type="submit">Send Message</button>
-    </form>
-    <div class="socials">
-      <a href="https://github.com/zikra48" target="_blank"><i class="fab fa-github"></i></a>
-      <a href="https://linkedin.com/in/your-link" target="_blank"><i class="fab fa-linkedin"></i></a>
-    </div>
-  </section>
-
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>AOS.init();</script>
-  <script>
-    const words = ["Web Developer", "Data Analyst", "Creative Thinker"];
-    let i = 0, j = 0, current = '', isDeleting = false;
-
-    function typeEffect() {
-      const typeElem = document.getElementById("typewriter");
-      current = words[i];
-      typeElem.innerHTML = current.substring(0, j) + (j % 2 === 0 ? "|" : "");
-
-      if (!isDeleting && j++ === current.length) isDeleting = true;
-      else if (isDeleting && j-- === 0) {
-        isDeleting = false;
-        i = (i + 1) % words.length;
-      }
-
-      setTimeout(typeEffect, 120);
-    }
-
-    function toggleTheme() {
-      document.body.classList.toggle("dark");
-    }
-
-    typeEffect();
-    
-  </script>
-<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-
-</body>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-canvas text-ink antialiased selection:bg-cobalt-600/20 selection:text-cobalt-700 dark:bg-canvas-dark dark:text-ink-dark dark:selection:bg-cobalt-500/30 dark:selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
-
-
-
-
