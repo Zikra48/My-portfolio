@@ -1,4 +1,4 @@
-# Zikra — Personal Portfolio
+# Zikra Haroon — Personal Portfolio
 
 A responsive single-page portfolio built with React 18, TypeScript (strict), Vite, Tailwind CSS, Framer Motion, and Lucide React.
 
@@ -31,18 +31,16 @@ All portfolio content lives in typed data modules under `src/data/`:
 
 - `src/data/site.ts` — Name, role, headline, navigation links, and About bento content
 - `src/data/skills.ts` — Grouped technical skills across Programming, Web Development, AI & Machine Learning, Data Analytics, and Tools
-- `src/data/projects.ts` — Featured projects (`ExamSphere AI`, `AI Quiz Generator`, `DecisionVerse`, `StudyFlow AI`, `Math Visualized`)
-- `src/data/learning.ts` — Academic studies and certification placeholders
+- `src/data/projects.ts` — Featured projects (`ExamSphere AI`, `AI Quiz Generator`, `DecisionVerse`, `StudyFlow AI`)
+- `src/data/learning.ts` — Academic background (`BS Mathematics`, Bahauddin Zakariya University) and applied AI development
 - `src/data/contact.ts` — Contact links (`GitHub`, `Portfolio`, `LinkedIn`, `Email`)
-
-Search for `TODO:` across `src/data/` to locate every placeholder ready to fill in.
 
 ## Deploying to GitHub Pages
 
-The repository includes `.github/workflows/deploy.yml`, which runs `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages` on pushes to `main`.
+The repository includes `.github/workflows/deploy.yml`, which builds the Vite bundle and deploys `./dist` via `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages` on pushes to `main`.
 
-1. In GitHub repository settings, open **Settings → Pages**.
-2. Set **Build and deployment → Source** to **GitHub Actions**.
-3. Push changes to `main` (or run **Deploy Portfolio to GitHub Pages** manually from **Actions**).
+1. In your GitHub repository, open **Settings → Pages**.
+2. Under **Build and deployment → Source**, switch from **Deploy from a branch** to **GitHub Actions**.
+3. Commit and push all files (including `package-lock.json` and `.github/workflows/deploy.yml`) to `main` — or trigger **Deploy Portfolio to GitHub Pages** manually under **Actions**.
 
 Production builds use `base: '/My-portfolio/'` in `vite.config.ts` so all assets resolve cleanly at `https://zikra48.github.io/My-portfolio/`.
