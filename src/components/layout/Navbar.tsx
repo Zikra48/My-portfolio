@@ -14,6 +14,9 @@ interface NavbarProps {
 
 const TRACKED_SECTIONS = [...navItems.map((item) => item.id), 'contact'] as const;
 
+// ML page lives at public/ml/index.html (separate static page, not a scroll section)
+const ML_HREF = `${import.meta.env.BASE_URL}ml/`;
+
 export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
@@ -92,6 +95,12 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                 </a>
               );
             })}
+            <a
+              href={ML_HREF}
+              className="py-2 text-sm whitespace-nowrap shrink-0 font-medium text-muted transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt-600 dark:text-muted-dark dark:hover:text-ink-dark"
+            >
+              ML
+            </a>
           </nav>
         </div>
 
@@ -150,6 +159,13 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                 );
               }
             )}
+            <a
+              href={ML_HREF}
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex min-h-[44px] items-center rounded-xl px-4 text-base font-medium text-muted transition-colors hover:bg-chip/60 hover:text-ink dark:text-muted-dark dark:hover:bg-chip-dark/60 dark:hover:text-ink-dark"
+            >
+              ML
+            </a>
           </nav>
         </div>
       )}
